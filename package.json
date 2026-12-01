@@ -1,0 +1,28 @@
+{
+  "name": "browniepoints",
+  "private": true,
+  "packageManager": "pnpm@12.10.1",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "pnpm --filter mobile start",
+    "db:start": "supabase start && pnpm db:secrets",
+    "db:stop": "supabase stop",
+    "db:reset": "supabase db reset && pnpm db:secrets",
+    "db:secrets": "sh supabase/scripts/set-local-vault-secrets.sh",
+    "db:test": "supabase test db",
+    "db:types": "supabase gen types typescript --local --schema public > apps/mobile/src/lib/database.types.ts && prettier --write apps/mobile/src/lib/database.types.ts",
+    "db:lint": "supabase db lint --level warning",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "pnpm -r lint",
+    "test": "pnpm -r test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test"
+  },
+  "devDependencies": {
+    "prettier": "3.10.1",
+    "supabase": "3.4.0"
+  }
+}

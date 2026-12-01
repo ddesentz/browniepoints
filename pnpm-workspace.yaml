@@ -1,0 +1,10 @@
+packages:
+  - apps/*
+
+# Expo / React Native autolinking and Metro work most reliably with a hoisted node_modules.
+nodeLinker: hoisted
+
+# pnpm only runs dependency install scripts that are explicitly allowed here.
+allowBuilds:
+  # Optional native file watcher pulled in by tooling; prebuilt binaries ship in the package.
+  '@parcel/watcher': false
